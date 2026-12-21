@@ -131,17 +131,7 @@
                         "metric": ["manhattan", "chebyshev"]
                     }
                 },
-                {
-                    "estimator": "HDBSCAN",
-                    "estimator_params": { "min_cluster_size": 5, "algorithm": "brute" },
-                    "estimator_methods": { "training": "fit|dbscan_clustering" },
-                    "method_params": {
-                        "dbscan_clustering": {
-                            "cut_distance": "[SPECIAL_VALUE]distances_quantile:0.01",
-                            "min_cluster_size": 5
-                        }
-                    }
-                }
+                { "estimator": "HDBSCAN" }
             ]
         }
     },

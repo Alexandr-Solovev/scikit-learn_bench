@@ -1,18 +1,6 @@
 {
     "INCLUDE": ["../common/sklearn.json", "../common/hdbscan.json", "../common/dbscan.json"],
     "PARAMETERS_SETS": {
-        "hdbscan re-cut as dbscan": {
-            "algorithm": {
-                "estimator_methods": { "training": "fit|dbscan_clustering" },
-                "method_params": {
-                    "dbscan_clustering": {
-                        "cut_distance": "[SPECIAL_VALUE]distances_quantile:0.01",
-                        "min_cluster_size": 5
-                    }
-                }
-            },
-            "bench": { "ensure_sklearnex_patching": false }
-        },
         "density comparison datasets [tree]": {
             "data": [
                 {
@@ -95,28 +83,6 @@
                 "density comparison datasets [brute]",
                 "density comparison data format",
                 "hdbscan sklearn-ex[cpu,gpu] implementations"
-            ]
-        },
-        "hdbscan re-cut at the dbscan distance [tree-friendly data]": {
-            "SETS": [
-                "common hdbscan parameters",
-                "sklearn hdbscan parameters",
-                "hdbscan kd_tree method",
-                "hdbscan re-cut as dbscan",
-                "density comparison datasets [tree]",
-                "density comparison data format",
-                "hdbscan sklearn-ex[cpu] implementations"
-            ]
-        },
-        "hdbscan re-cut at the dbscan distance [brute-friendly data]": {
-            "SETS": [
-                "common hdbscan parameters",
-                "sklearn hdbscan parameters",
-                "hdbscan brute method",
-                "hdbscan re-cut as dbscan",
-                "density comparison datasets [brute]",
-                "density comparison data format",
-                "hdbscan sklearn-ex[cpu] implementations"
             ]
         }
     }
