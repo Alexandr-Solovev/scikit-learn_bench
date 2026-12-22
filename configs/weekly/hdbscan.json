@@ -43,6 +43,62 @@
                     "split_kwargs": { "ignore": true }
                 }
             ]
+        },
+        "high-load hdbscan size datasets [tree]": {
+            "data": [
+                {
+                    "source": "make_blobs",
+                    "generation_kwargs": {
+                        "centers": 10,
+                        "n_samples": 150000,
+                        "n_features": 8,
+                        "cluster_std": 2.0
+                    },
+                    "split_kwargs": { "ignore": true }
+                }
+            ]
+        },
+        "high-load hdbscan metrics datasets [tree]": {
+            "data": [
+                {
+                    "source": "make_blobs",
+                    "generation_kwargs": {
+                        "centers": 10,
+                        "n_samples": 50000,
+                        "n_features": 8,
+                        "cluster_std": 2.0
+                    },
+                    "split_kwargs": { "ignore": true }
+                }
+            ]
+        },
+        "high-load hdbscan minkowski datasets [tree]": {
+            "data": [
+                {
+                    "source": "make_blobs",
+                    "generation_kwargs": {
+                        "centers": 10,
+                        "n_samples": 20000,
+                        "n_features": 8,
+                        "cluster_std": 2.0
+                    },
+                    "split_kwargs": { "ignore": true }
+                }
+            ]
+        },
+        "high-load hdbscan metrics datasets [brute]": {
+            "data": [
+                {
+                    "source": "make_blobs",
+                    "generation_kwargs": {
+                        "centers": 10,
+                        "n_samples": 25000,
+                        "n_features": 64,
+                        "cluster_std": 4.0
+                    },
+                    "split_kwargs": { "ignore": true }
+                }
+            ]
         }
     },
     "TEMPLATES": {
@@ -62,6 +118,54 @@
                 "sklearn hdbscan parameters",
                 "hdbscan brute method",
                 "high-load hdbscan brute-friendly datasets"
+            ]
+        },
+        "hdbscan kd_tree sizes": {
+            "SETS": [
+                "hdbscan sklearn-ex[cpu] implementations",
+                "common hdbscan parameters",
+                "sklearn hdbscan parameters",
+                "hdbscan kd_tree method",
+                "high-load hdbscan size datasets [tree]"
+            ]
+        },
+        "hdbscan tree metrics": {
+            "SETS": [
+                "hdbscan sklearn-ex[cpu] implementations",
+                "common hdbscan parameters",
+                "sklearn hdbscan parameters",
+                "hdbscan tree methods",
+                "hdbscan minkowski-family metrics",
+                "high-load hdbscan metrics datasets [tree]"
+            ]
+        },
+        "hdbscan kd_tree minkowski p=3": {
+            "SETS": [
+                "hdbscan sklearn-ex[cpu] implementations",
+                "common hdbscan parameters",
+                "sklearn hdbscan parameters",
+                "hdbscan kd_tree method",
+                "hdbscan minkowski p=3 metric",
+                "high-load hdbscan minkowski datasets [tree]"
+            ]
+        },
+        "hdbscan brute cosine": {
+            "SETS": [
+                "hdbscan sklearn-ex[cpu] implementations",
+                "common hdbscan parameters",
+                "sklearn hdbscan parameters",
+                "hdbscan cosine brute metric",
+                "high-load hdbscan metrics datasets [brute]"
+            ]
+        },
+        "hdbscan brute manhattan and chebyshev": {
+            "SETS": [
+                "hdbscan sklearn-ex[cpu] implementations",
+                "common hdbscan parameters",
+                "sklearn hdbscan parameters",
+                "hdbscan brute method",
+                "hdbscan minkowski-family metrics",
+                "high-load hdbscan metrics datasets [brute]"
             ]
         }
     }

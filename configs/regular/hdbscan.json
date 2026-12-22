@@ -38,6 +38,72 @@
                     "split_kwargs": { "ignore": true }
                 }
             ]
+        },
+        "hdbscan size sweep datasets": {
+            "data": [
+                {
+                    "source": "make_blobs",
+                    "generation_kwargs": {
+                        "centers": 10,
+                        "n_samples": 20000,
+                        "n_features": 8,
+                        "cluster_std": 1.0
+                    },
+                    "split_kwargs": { "ignore": true }
+                },
+                {
+                    "source": "make_blobs",
+                    "generation_kwargs": {
+                        "centers": 10,
+                        "n_samples": 50000,
+                        "n_features": 8,
+                        "cluster_std": 1.0
+                    },
+                    "split_kwargs": { "ignore": true }
+                }
+            ]
+        },
+        "hdbscan metrics datasets [tree]": {
+            "data": [
+                {
+                    "source": "make_blobs",
+                    "generation_kwargs": {
+                        "centers": 10,
+                        "n_samples": 20000,
+                        "n_features": 8,
+                        "cluster_std": 1.0
+                    },
+                    "split_kwargs": { "ignore": true }
+                }
+            ]
+        },
+        "hdbscan minkowski datasets [tree]": {
+            "data": [
+                {
+                    "source": "make_blobs",
+                    "generation_kwargs": {
+                        "centers": 10,
+                        "n_samples": 10000,
+                        "n_features": 8,
+                        "cluster_std": 1.0
+                    },
+                    "split_kwargs": { "ignore": true }
+                }
+            ]
+        },
+        "hdbscan metrics datasets [brute]": {
+            "data": [
+                {
+                    "source": "make_blobs",
+                    "generation_kwargs": {
+                        "centers": 10,
+                        "n_samples": 10000,
+                        "n_features": 16,
+                        "cluster_std": 1.0
+                    },
+                    "split_kwargs": { "ignore": true }
+                }
+            ]
         }
     },
     "TEMPLATES": {
@@ -56,6 +122,54 @@
                 "sklearn hdbscan parameters",
                 "hdbscan brute method",
                 "hdbscan brute-friendly datasets",
+                "hdbscan sklearn-ex[cpu,gpu] implementations"
+            ]
+        },
+        "hdbscan kd_tree sizes": {
+            "SETS": [
+                "common hdbscan parameters",
+                "sklearn hdbscan parameters",
+                "hdbscan kd_tree method",
+                "hdbscan size sweep datasets",
+                "hdbscan sklearn-ex[cpu,gpu] implementations"
+            ]
+        },
+        "hdbscan kd_tree metrics": {
+            "SETS": [
+                "common hdbscan parameters",
+                "sklearn hdbscan parameters",
+                "hdbscan kd_tree method",
+                "hdbscan minkowski-family metrics",
+                "hdbscan metrics datasets [tree]",
+                "hdbscan sklearn-ex[cpu,gpu] implementations"
+            ]
+        },
+        "hdbscan kd_tree minkowski p=3": {
+            "SETS": [
+                "common hdbscan parameters",
+                "sklearn hdbscan parameters",
+                "hdbscan kd_tree method",
+                "hdbscan minkowski p=3 metric",
+                "hdbscan minkowski datasets [tree]",
+                "hdbscan sklearn-ex[cpu,gpu] implementations"
+            ]
+        },
+        "hdbscan brute cosine": {
+            "SETS": [
+                "common hdbscan parameters",
+                "sklearn hdbscan parameters",
+                "hdbscan cosine brute metric",
+                "hdbscan metrics datasets [brute]",
+                "hdbscan sklearn-ex[cpu,gpu] implementations"
+            ]
+        },
+        "hdbscan brute manhattan and chebyshev": {
+            "SETS": [
+                "common hdbscan parameters",
+                "sklearn hdbscan parameters",
+                "hdbscan brute method",
+                "hdbscan minkowski-family metrics",
+                "hdbscan metrics datasets [brute]",
                 "hdbscan sklearn-ex[cpu,gpu] implementations"
             ]
         }

@@ -38,6 +38,21 @@
                 "data": { "format": "dpnp", "order": "C" }
             }
         ],
+        "hdbscan minkowski-family metrics": {
+            "algorithm": {
+                "estimator_params": { "metric": ["manhattan", "chebyshev"] }
+            }
+        },
+        "hdbscan minkowski p=3 metric": {
+            "algorithm": {
+                "estimator_params": { "metric": "minkowski", "metric_params": { "p": 3 } }
+            }
+        },
+        "hdbscan cosine brute metric": {
+            "algorithm": {
+                "estimator_params": { "metric": "cosine", "algorithm": "brute" }
+            }
+        },
         "hdbscan brute method": {
             "algorithm": { "estimator_params": { "algorithm": "brute" } }
         },
