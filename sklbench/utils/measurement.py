@@ -56,6 +56,9 @@ def box_filter(array, left=0.2, right=0.8):
         return array[0], 0.0
     lower, upper = array[int(size * left)], array[int(size * right)]
     result = np.array([item for item in array if lower < item < upper])
+    if result.size == 0:
+        # with exactly two distinct values nothing lies strictly inside the box
+        result = np.array(array)
     return np.mean(result), np.std(result)
 
 
