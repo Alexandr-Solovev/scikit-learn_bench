@@ -3,76 +3,12 @@
         "common hdbscan parameters": {
             "algorithm": {
                 "estimator": "HDBSCAN",
-                "estimator_params": {
-                    "min_cluster_size": 5,
-                    "min_samples": 5,
-                    "metric": "euclidean",
-                    "cluster_selection_method": "eom",
-                    "allow_single_cluster": false,
-                    "store_centers": null,
-                    "copy": false
-                },
-                "estimator_methods": { "training": "fit" }
-            },
-            "data": { "format": "numpy", "order": "C", "dtype": "float64" },
-            "bench": { "n_runs": 3, "time_limit": 1200 }
+                "estimator_params": { "min_cluster_size": 5, "min_samples": 5 }
+            }
         },
         "sklearn hdbscan parameters": {
             "algorithm": {
                 "estimator_params": { "n_jobs": "[SPECIAL_VALUE]physical_cpus" }
-            }
-        },
-        "hdbscan sklearn-ex[cpu] implementations": [
-            { "algorithm": { "library": "sklearn", "device": "cpu" } },
-            { "algorithm": { "library": "sklearnex.preview.cluster", "device": "cpu" } }
-        ],
-        "hdbscan sklearn-ex[cpu,gpu] implementations": [
-            { "algorithm": { "library": "sklearn", "device": "cpu" } },
-            { "algorithm": { "library": "sklearnex.preview.cluster", "device": "cpu" } },
-            {
-                "algorithm": {
-                    "library": "sklearnex.preview.cluster",
-                    "device": "gpu",
-                    "sklearn_context": { "array_api_dispatch": true }
-                },
-                "data": { "format": "dpnp", "order": "C" }
-            }
-        ],
-        "hdbscan minkowski-family metrics": {
-            "algorithm": {
-                "estimator_params": { "metric": ["manhattan", "chebyshev"] }
-            }
-        },
-        "hdbscan minkowski p=3 metric": {
-            "algorithm": {
-                "estimator_params": { "metric": "minkowski", "metric_params": { "p": 3 } }
-            }
-        },
-        "hdbscan cosine brute metric": {
-            "algorithm": {
-                "estimator_params": { "metric": "cosine", "algorithm": "brute" }
-            }
-        },
-        "hdbscan brute method": {
-            "algorithm": { "estimator_params": { "algorithm": "brute" } }
-        },
-        "hdbscan kd_tree method": {
-            "algorithm": { "estimator_params": { "algorithm": "kd_tree", "leaf_size": 40 } }
-        },
-        "hdbscan ball_tree method": {
-            "algorithm": { "estimator_params": { "algorithm": "ball_tree", "leaf_size": 40 } }
-        },
-        "hdbscan tree methods": {
-            "algorithm": {
-                "estimator_params": { "algorithm": ["kd_tree", "ball_tree"], "leaf_size": 40 }
-            }
-        },
-        "hdbscan all methods": {
-            "algorithm": {
-                "estimator_params": {
-                    "algorithm": ["brute", "kd_tree", "ball_tree"],
-                    "leaf_size": 40
-                }
             }
         }
     }

@@ -56,10 +56,6 @@ def box_filter(array, left=0.2, right=0.8):
         return array[0], 0.0
     lower, upper = array[int(size * left)], array[int(size * right)]
     result = np.array([item for item in array if lower < item < upper])
-    if result.size == 0:
-        # the box is empty for 2 measurements, e.g. after a `time_limit` stop,
-        # and its mean would be NaN
-        result = np.array(array)
     return np.mean(result), np.std(result)
 
 

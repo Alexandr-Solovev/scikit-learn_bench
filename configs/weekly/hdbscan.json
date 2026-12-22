@@ -1,7 +1,7 @@
 {
     "INCLUDE": ["../common/sklearn.json", "../common/hdbscan.json"],
     "PARAMETERS_SETS": {
-        "high-load hdbscan tree-friendly datasets": {
+        "high-load hdbscan tree datasets": {
             "data": [
                 {
                     "dataset": ["road_network", "covtype"],
@@ -10,17 +10,15 @@
                 },
                 {
                     "source": "make_blobs",
-                    "generation_kwargs": {
-                        "centers": 10,
-                        "n_samples": 100000,
-                        "n_features": [4, 16, 64],
-                        "cluster_std": 2.0
-                    },
+                    "generation_kwargs": [
+                        { "centers": 10, "n_samples": 100000, "n_features": [4, 16, 64], "cluster_std": 2.0 },
+                        { "centers": 10, "n_samples": 150000, "n_features": 8, "cluster_std": 2.0 }
+                    ],
                     "split_kwargs": { "ignore": true }
                 }
             ]
         },
-        "high-load hdbscan brute-friendly datasets": {
+        "high-load hdbscan brute datasets": {
             "data": [
                 {
                     "dataset": "cifar",
@@ -44,113 +42,52 @@
                 }
             ]
         },
-        "high-load hdbscan size datasets [tree]": {
-            "data": [
-                {
-                    "source": "make_blobs",
-                    "generation_kwargs": {
-                        "centers": 10,
-                        "n_samples": 150000,
-                        "n_features": 8,
-                        "cluster_std": 2.0
-                    },
-                    "split_kwargs": { "ignore": true }
-                }
-            ]
-        },
-        "high-load hdbscan metrics datasets [tree]": {
-            "data": [
-                {
+        "high-load hdbscan metric cases": [
+            {
+                "data": {
                     "dataset": "road_network",
                     "split_kwargs": { "train_size": 50000 },
                     "preprocessing_kwargs": { "normalize": "standard" }
+                },
+                "algorithm": {
+                    "estimator_params": { "algorithm": ["kd_tree", "ball_tree"], "metric": ["manhattan", "chebyshev"] }
                 }
-            ]
-        },
-        "high-load hdbscan minkowski datasets [tree]": {
-            "data": [
-                {
-                    "dataset": "road_network",
-                    "split_kwargs": { "train_size": 20000 },
-                    "preprocessing_kwargs": { "normalize": "standard" }
-                }
-            ]
-        },
-        "high-load hdbscan metrics datasets [brute]": {
-            "data": [
-                {
-                    "dataset": "sensit",
-                    "split_kwargs": { "train_size": 20000 },
-                    "preprocessing_kwargs": { "normalize": "standard" }
-                }
-            ]
-        }
+            },
+            {
+                "data": {
+                    "dataset": "cifar",
+                    "split_kwargs": { "train_size": 15000 },
+                    "preprocessing_kwargs": { "normalize": "mean" }
+                },
+                "algorithm": { "estimator_params": { "algorithm": "brute", "metric": "cosine" } }
+            }
+        ]
     },
     "TEMPLATES": {
-        "hdbscan tree methods": {
+        "sklearn hdbscan tree methods": {
             "SETS": [
-                "hdbscan sklearn-ex[cpu] implementations",
+                "sklearn-ex[cpu] preview implementations",
                 "common hdbscan parameters",
                 "sklearn hdbscan parameters",
-                "hdbscan tree methods",
-                "high-load hdbscan tree-friendly datasets"
-            ]
+                "high-load hdbscan tree datasets"
+            ],
+            "algorithm": { "estimator_params": { "algorithm": ["kd_tree", "ball_tree"] } }
         },
-        "hdbscan brute force": {
+        "sklearn hdbscan brute force": {
             "SETS": [
-                "hdbscan sklearn-ex[cpu] implementations",
+                "sklearn-ex[cpu] preview implementations",
                 "common hdbscan parameters",
                 "sklearn hdbscan parameters",
-                "hdbscan brute method",
-                "high-load hdbscan brute-friendly datasets"
-            ]
+                "high-load hdbscan brute datasets"
+            ],
+            "algorithm": { "estimator_params": { "algorithm": "brute" } }
         },
-        "hdbscan kd_tree sizes": {
+        "sklearn hdbscan metrics": {
             "SETS": [
-                "hdbscan sklearn-ex[cpu] implementations",
+                "sklearn-ex[cpu] preview implementations",
                 "common hdbscan parameters",
                 "sklearn hdbscan parameters",
-                "hdbscan kd_tree method",
-                "high-load hdbscan size datasets [tree]"
-            ]
-        },
-        "hdbscan tree metrics": {
-            "SETS": [
-                "hdbscan sklearn-ex[cpu] implementations",
-                "common hdbscan parameters",
-                "sklearn hdbscan parameters",
-                "hdbscan tree methods",
-                "hdbscan minkowski-family metrics",
-                "high-load hdbscan metrics datasets [tree]"
-            ]
-        },
-        "hdbscan kd_tree minkowski p=3": {
-            "SETS": [
-                "hdbscan sklearn-ex[cpu] implementations",
-                "common hdbscan parameters",
-                "sklearn hdbscan parameters",
-                "hdbscan kd_tree method",
-                "hdbscan minkowski p=3 metric",
-                "high-load hdbscan minkowski datasets [tree]"
-            ]
-        },
-        "hdbscan brute cosine": {
-            "SETS": [
-                "hdbscan sklearn-ex[cpu] implementations",
-                "common hdbscan parameters",
-                "sklearn hdbscan parameters",
-                "hdbscan cosine brute metric",
-                "high-load hdbscan metrics datasets [brute]"
-            ]
-        },
-        "hdbscan brute manhattan and chebyshev": {
-            "SETS": [
-                "hdbscan sklearn-ex[cpu] implementations",
-                "common hdbscan parameters",
-                "sklearn hdbscan parameters",
-                "hdbscan brute method",
-                "hdbscan minkowski-family metrics",
-                "high-load hdbscan metrics datasets [brute]"
+                "high-load hdbscan metric cases"
             ]
         }
     }
